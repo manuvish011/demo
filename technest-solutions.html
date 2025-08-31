@@ -1,0 +1,1268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechNest Solutions - Innovative Technology Solutions</title>
+    <meta name="description" content="TechNest Solutions provides cutting-edge technology consulting, software development, and IT infrastructure services to help businesses thrive in the digital age.">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="TechNest Solutions - Innovative Technology Solutions">
+    <meta property="og:description" content="TechNest Solutions provides cutting-edge technology consulting, software development, and IT infrastructure services to help businesses thrive in the digital age.">
+    
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="TechNest Solutions - Innovative Technology Solutions">
+    <meta name="twitter:description" content="TechNest Solutions provides cutting-edge technology consulting, software development, and IT infrastructure services to help businesses thrive in the digital age.">
+    
+    <!-- Netlify Identity Widget -->
+    <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* CSS Variables - Dark theme color palette inspired by Cyntch */
+        :root {
+            /* Primary Colors */
+            --primary-green: rgb(0, 255, 157);
+            --primary-blue: rgb(51, 194, 255);
+            --primary-purple: rgb(97, 63, 231);
+            --accent-yellow: rgb(255, 233, 177);
+            --accent-pink: rgb(226, 110, 229);
+            
+            /* Neutral Colors */
+            --white: rgb(255, 255, 255);
+            --light-gray: rgb(213, 212, 214);
+            --dark-gray: rgb(61, 61, 61);
+            --darker-gray: rgb(23, 23, 23);
+            --darkest-gray: rgb(20, 20, 20);
+            --black: rgb(0, 0, 0);
+            --background-dark: rgb(14, 12, 18);
+            
+            /* Typography */
+            --font-inter: "Inter", sans-serif;
+            --font-jakarta: "Plus Jakarta Sans", sans-serif;
+            --font-figtree: "Figtree", sans-serif;
+        }
+
+        /* Reset and Base Styles */
+        html, body, #main {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        body {
+            font-family: var(--font-inter);
+            background-color: var(--background-dark);
+            color: var(--white);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6, p, figure {
+            margin: 0;
+        }
+
+        /* Animation Keyframes */
+        @keyframes shine {
+            0% { 
+                -webkit-mask-position: 200%; 
+                mask-position: 200%;
+            }
+            100% { 
+                -webkit-mask-position: -100%; 
+                mask-position: -100%;
+            }
+        }
+
+        .shine {
+            -webkit-mask-image: linear-gradient(to right, transparent 30%, #EEE 50%, transparent 70%);
+            mask-image: linear-gradient(to right, transparent 30%, #EEE 50%, transparent 70%);
+            -webkit-mask-size: 150% auto;
+            mask-size: 150% auto;
+            animation: shine 5s ease-in-out infinite;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+
+        /* Navigation Styles */
+        .navbar {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 16px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            z-index: 1000;
+            width: calc(100% - 40px);
+            max-width: 1200px;
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: var(--white);
+        }
+
+        .nav-logo-icon {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, var(--primary-green), var(--primary-blue));
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 18px;
+            color: var(--black);
+        }
+
+        .nav-logo-text {
+            font-family: var(--font-inter);
+            font-weight: 500;
+            font-size: 20px;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-links a {
+            color: var(--light-gray);
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 400;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--white);
+        }
+
+        .nav-cta {
+            background: linear-gradient(135deg, var(--primary-green), var(--primary-blue));
+            color: var(--black);
+            padding: 12px 24px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 14px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .nav-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0, 255, 157, 0.3);
+        }
+
+        /* Hero Section */
+        .hero-section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 120px 20px 80px;
+            background: radial-gradient(circle at 50% 50%, rgba(0, 255, 157, 0.05) 0%, rgba(14, 12, 18, 1) 70%);
+        }
+
+        .hero-container {
+            max-width: 1200px;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .hero-content {
+            z-index: 2;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, rgba(0, 255, 157, 0.1), rgba(51, 194, 255, 0.1));
+            border: 1px solid rgba(0, 255, 157, 0.2);
+            border-radius: 50px;
+            padding: 8px 16px;
+            margin-bottom: 24px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .hero-badge-icon {
+            width: 16px;
+            height: 16px;
+            background: var(--primary-green);
+            border-radius: 50%;
+        }
+
+        .hero-title {
+            font-family: var(--font-inter);
+            font-size: 64px;
+            font-weight: 300;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            background: linear-gradient(135deg, var(--white) 0%, var(--light-gray) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-highlight {
+            background: linear-gradient(135deg, var(--primary-green), var(--primary-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-family: var(--font-jakarta);
+            font-size: 20px;
+            font-weight: 400;
+            line-height: 1.6;
+            color: var(--light-gray);
+            margin-bottom: 40px;
+            max-width: 480px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-green), var(--primary-blue));
+            color: var(--black);
+            padding: 16px 32px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 40px rgba(0, 255, 157, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--white);
+            padding: 16px 32px;
+            border: 1.6px solid var(--white);
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary:hover {
+            background: var(--white);
+            color: var(--black);
+            transform: translateY(-2px);
+        }
+
+        .hero-visual {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-image {
+            width: 100%;
+            max-width: 500px;
+            border-radius: 20px;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero-stats {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-top: 40px;
+        }
+
+        .hero-avatars {
+            display: flex;
+            margin-right: 16px;
+        }
+
+        .hero-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 2px solid var(--white);
+            margin-left: -8px;
+        }
+
+        .hero-stats-text {
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .hero-stats-subtext {
+            font-size: 14px;
+            color: var(--light-gray);
+        }
+
+        /* Sections */
+        .section {
+            padding: 100px 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .section-badge {
+            display: inline-block;
+            background: linear-gradient(270deg, var(--primary-blue) 0%, var(--primary-purple) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+        }
+
+        .section-title {
+            font-family: var(--font-inter);
+            font-size: 48px;
+            font-weight: 300;
+            line-height: 1.2;
+            margin-bottom: 24px;
+        }
+
+        .section-subtitle {
+            font-family: var(--font-jakarta);
+            font-size: 18px;
+            color: var(--light-gray);
+            line-height: 1.6;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Metrics Section */
+        .metrics-section {
+            background: rgba(0, 255, 157, 0.02);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+
+        .metric-item {
+            text-align: center;
+            padding: 40px 20px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            transition: transform 0.3s ease, background 0.3s ease;
+        }
+
+        .metric-item:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .metric-number {
+            font-size: 48px;
+            font-weight: 500;
+            color: var(--primary-green);
+            margin-bottom: 8px;
+        }
+
+        .metric-label {
+            font-size: 16px;
+            color: var(--light-gray);
+            font-weight: 400;
+        }
+
+        /* Services Section */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 32px;
+        }
+
+        .service-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 40px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.2);
+            border-color: var(--primary-green);
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-green), var(--primary-blue));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .service-card:hover::before {
+            opacity: 1;
+        }
+
+        .service-icon {
+            width: 64px;
+            height: 64px;
+            background: linear-gradient(135deg, var(--primary-green), var(--primary-blue));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 24px;
+            font-size: 28px;
+        }
+
+        .service-title {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        .service-description {
+            font-size: 16px;
+            color: var(--light-gray);
+            line-height: 1.6;
+            margin-bottom: 24px;
+        }
+
+        .service-features {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .service-features li {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px;
+            font-size: 14px;
+            color: var(--light-gray);
+        }
+
+        .service-features li::before {
+            content: '✓';
+            color: var(--primary-green);
+            font-weight: 600;
+        }
+
+        /* About Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .about-text {
+            font-size: 18px;
+            line-height: 1.7;
+            color: var(--light-gray);
+            margin-bottom: 32px;
+        }
+
+        .about-features {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .feature-icon {
+            width: 24px;
+            height: 24px;
+            background: var(--primary-green);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .feature-text {
+            font-size: 16px;
+            color: var(--white);
+            font-weight: 500;
+        }
+
+        /* Testimonials Section */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 32px;
+        }
+
+        .testimonial-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 32px;
+            transition: transform 0.3s ease;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .testimonial-stars {
+            display: flex;
+            gap: 4px;
+            margin-bottom: 16px;
+        }
+
+        .star {
+            color: #fbbf24;
+            font-size: 16px;
+        }
+
+        .testimonial-text {
+            font-size: 16px;
+            line-height: 1.6;
+            color: var(--light-gray);
+            margin-bottom: 24px;
+        }
+
+        .testimonial-author {
+            font-size: 16px;
+            font-weight: 500;
+            color: var(--white);
+        }
+
+        .testimonial-role {
+            font-size: 14px;
+            color: var(--light-gray);
+            margin-top: 4px;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--darkest-gray);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 80px 20px 40px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-section h4 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: var(--white);
+        }
+
+        .footer-links {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: var(--light-gray);
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary-green);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            color: var(--light-gray);
+            font-size: 14px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .navbar {
+                width: calc(100% - 20px);
+                padding: 12px 16px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero-container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+                text-align: center;
+            }
+
+            .hero-title {
+                font-size: 48px;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 32px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-title {
+                font-size: 36px;
+            }
+
+            .section-title {
+                font-size: 36px;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Utility Classes */
+        .text-gradient {
+            background: linear-gradient(135deg, var(--primary-green), var(--primary-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .glow-effect {
+            position: relative;
+        }
+
+        .glow-effect::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, var(--primary-green) 0%, transparent 70%);
+            transform: translate(-50%, -50%);
+            opacity: 0.1;
+            z-index: -1;
+            border-radius: inherit;
+        }
+
+        /* Background effects */
+        .bg-grid {
+            position: absolute;
+            inset: 0;
+            background-image: 
+                linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+            background-size: 50px 50px;
+            opacity: 0.5;
+        }
+
+        .loading-animation {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .loading-animation.loaded {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <a href="#" class="nav-logo">
+            <div class="nav-logo-icon">TN</div>
+            <span class="nav-logo-text">TechNest</span>
+        </a>
+        
+        <ul class="nav-links">
+            <li><a href="#home" class="active">Home</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        
+        <a href="#contact" class="nav-cta">Get Started</a>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section" id="home">
+        <div class="bg-grid"></div>
+        <div class="container">
+            <div class="hero-container">
+                <div class="hero-content loading-animation">
+                    <div class="hero-badge">
+                        <div class="hero-badge-icon"></div>
+                        <span>Leading Technology Solutions</span>
+                    </div>
+                    
+                    <h1 class="hero-title">
+                        Transforming Business Through 
+                        <span class="hero-highlight">Innovation</span>
+                    </h1>
+                    
+                    <p class="hero-subtitle">
+                        TechNest Solutions delivers cutting-edge technology consulting, custom software development, and digital transformation services that propel businesses into the future.
+                    </p>
+                    
+                    <div class="hero-buttons">
+                        <a href="#contact" class="btn-primary">
+                            Start Your Journey
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                                <polyline points="12 5 19 12 12 19"></polyline>
+                            </svg>
+                        </a>
+                        <a href="#services" class="btn-secondary">
+                            Our Services
+                        </a>
+                    </div>
+                    
+                    <div class="hero-stats">
+                        <div class="hero-avatars">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&h=150&fit=crop&crop=face" alt="Client" class="hero-avatar">
+                            <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?w=150&h=150&fit=crop&crop=face" alt="Client" class="hero-avatar">
+                            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&h=150&fit=crop&crop=face" alt="Client" class="hero-avatar">
+                        </div>
+                        <div>
+                            <div class="hero-stats-text">500+ Happy Clients</div>
+                            <div class="hero-stats-subtext">Trusted Worldwide</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="hero-visual loading-animation">
+                    <img src="https://images.unsplash.com/photo-1551434678-e076c223a692?w=800&h=800&fit=crop" alt="Technology Innovation" class="hero-image">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Metrics Section -->
+    <section class="section metrics-section" id="metrics">
+        <div class="container">
+            <div class="section-header loading-animation">
+                <div class="section-badge">Our Impact</div>
+                <h2 class="section-title">Driving Success Through Innovation</h2>
+                <p class="section-subtitle">
+                    Our commitment to excellence and innovation has delivered remarkable results for businesses worldwide.
+                </p>
+            </div>
+            
+            <div class="metrics-grid loading-animation">
+                <div class="metric-item">
+                    <div class="metric-number">8+</div>
+                    <div class="metric-label">Years of Excellence</div>
+                </div>
+                <div class="metric-item">
+                    <div class="metric-number">500+</div>
+                    <div class="metric-label">Projects Delivered</div>
+                </div>
+                <div class="metric-item">
+                    <div class="metric-number">95%</div>
+                    <div class="metric-label">Client Retention Rate</div>
+                </div>
+                <div class="metric-item">
+                    <div class="metric-number">50+</div>
+                    <div class="metric-label">Countries Served</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="section" id="services">
+        <div class="container">
+            <div class="section-header loading-animation">
+                <div class="section-badge">Our Services</div>
+                <h2 class="section-title">Comprehensive Technology Solutions</h2>
+                <p class="section-subtitle">
+                    From strategy to implementation, we provide end-to-end technology services that drive business growth and digital transformation.
+                </p>
+            </div>
+            
+            <div class="services-grid loading-animation">
+                <div class="service-card">
+                    <div class="service-icon">💻</div>
+                    <h3 class="service-title">Custom Software Development</h3>
+                    <p class="service-description">
+                        Tailored software solutions designed to meet your unique business requirements and scale with your growth.
+                    </p>
+                    <ul class="service-features">
+                        <li>Web & Mobile Applications</li>
+                        <li>Enterprise Software Solutions</li>
+                        <li>API Development & Integration</li>
+                        <li>Legacy System Modernization</li>
+                    </ul>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">☁️</div>
+                    <h3 class="service-title">Cloud Solutions & DevOps</h3>
+                    <p class="service-description">
+                        Accelerate your digital transformation with robust cloud infrastructure and automated deployment pipelines.
+                    </p>
+                    <ul class="service-features">
+                        <li>Cloud Migration & Strategy</li>
+                        <li>DevOps Implementation</li>
+                        <li>Infrastructure as Code</li>
+                        <li>24/7 Monitoring & Support</li>
+                    </ul>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">🤖</div>
+                    <h3 class="service-title">AI & Machine Learning</h3>
+                    <p class="service-description">
+                        Harness the power of artificial intelligence to automate processes and gain valuable business insights.
+                    </p>
+                    <ul class="service-features">
+                        <li>Predictive Analytics</li>
+                        <li>Process Automation</li>
+                        <li>Computer Vision Solutions</li>
+                        <li>Natural Language Processing</li>
+                    </ul>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">🔒</div>
+                    <h3 class="service-title">Cybersecurity</h3>
+                    <p class="service-description">
+                        Protect your digital assets with comprehensive security solutions and proactive threat management.
+                    </p>
+                    <ul class="service-features">
+                        <li>Security Audits & Assessments</li>
+                        <li>Threat Detection & Response</li>
+                        <li>Compliance Management</li>
+                        <li>Employee Security Training</li>
+                    </ul>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">📊</div>
+                    <h3 class="service-title">Data Analytics</h3>
+                    <p class="service-description">
+                        Transform raw data into actionable insights that drive informed decision-making and business growth.
+                    </p>
+                    <ul class="service-features">
+                        <li>Business Intelligence</li>
+                        <li>Data Visualization</li>
+                        <li>Real-time Analytics</li>
+                        <li>Custom Dashboards</li>
+                    </ul>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">💡</div>
+                    <h3 class="service-title">Digital Transformation</h3>
+                    <p class="service-description">
+                        Guide your organization through digital evolution with strategic consulting and implementation support.
+                    </p>
+                    <ul class="service-features">
+                        <li>Digital Strategy Development</li>
+                        <li>Process Optimization</li>
+                        <li>Change Management</li>
+                        <li>Technology Roadmapping</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section" id="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="loading-animation">
+                    <div class="section-badge">About TechNest</div>
+                    <h2 class="section-title">Innovation Meets Excellence</h2>
+                    <p class="about-text">
+                        At TechNest Solutions, we believe technology should be an enabler, not a barrier. Founded by a team of passionate engineers and business strategists, we've spent years perfecting our approach to digital transformation.
+                    </p>
+                    <p class="about-text">
+                        Our mission is to bridge the gap between cutting-edge technology and practical business solutions, ensuring that every innovation we implement drives real, measurable value for our clients.
+                    </p>
+                    
+                    <div class="about-features">
+                        <div class="feature-item">
+                            <div class="feature-icon">✓</div>
+                            <span class="feature-text">Agile Methodology</span>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">✓</div>
+                            <span class="feature-text">24/7 Support</span>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">✓</div>
+                            <span class="feature-text">Scalable Solutions</span>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">✓</div>
+                            <span class="feature-text">Expert Team</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="loading-animation">
+                    <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=600&h=400&fit=crop" alt="Our Team" style="width: 100%; border-radius: 16px; box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="section" id="testimonials">
+        <div class="container">
+            <div class="section-header loading-animation">
+                <div class="section-badge">Client Reviews</div>
+                <h2 class="section-title">What Our Clients Say</h2>
+                <p class="section-subtitle">
+                    Don't just take our word for it. Here's what businesses around the world say about their experience with TechNest Solutions.
+                </p>
+            </div>
+            
+            <div class="testimonials-grid loading-animation">
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                    </div>
+                    <p class="testimonial-text">
+                        "TechNest Solutions transformed our entire operations. Their custom software solution increased our efficiency by 300% and significantly reduced operational costs."
+                    </p>
+                    <div class="testimonial-author">Sarah Chen</div>
+                    <div class="testimonial-role">CEO, InnovateCorp</div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                    </div>
+                    <p class="testimonial-text">
+                        "The AI solutions implemented by TechNest have revolutionized our customer service. We've seen a 40% improvement in customer satisfaction scores."
+                    </p>
+                    <div class="testimonial-author">Michael Rodriguez</div>
+                    <div class="testimonial-role">CTO, GlobalTech Inc.</div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                    </div>
+                    <p class="testimonial-text">
+                        "Outstanding cybersecurity implementation. TechNest's team not only secured our infrastructure but also trained our staff. Highly recommended!"
+                    </p>
+                    <div class="testimonial-author">Amanda Foster</div>
+                    <div class="testimonial-role">CISO, SecureFinance</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section" id="contact">
+        <div class="container">
+            <div class="section-header loading-animation">
+                <div class="section-badge">Get In Touch</div>
+                <h2 class="section-title">Ready to Transform Your Business?</h2>
+                <p class="section-subtitle">
+                    Let's discuss how TechNest Solutions can help accelerate your digital transformation journey.
+                </p>
+            </div>
+            
+            <div class="loading-animation" style="text-align: center;">
+                <a href="mailto:contact@technest-solutions.com" class="btn-primary" style="font-size: 18px; padding: 20px 40px;">
+                    Contact Us Today
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                        <polyline points="12 5 19 12 12 19"></polyline>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>TechNest Solutions</h4>
+                    <p style="color: var(--light-gray); font-size: 14px; line-height: 1.6; margin-top: 16px;">
+                        Empowering businesses through innovative technology solutions and digital transformation expertise.
+                    </p>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Services</h4>
+                    <ul class="footer-links">
+                        <li><a href="#services">Software Development</a></li>
+                        <li><a href="#services">Cloud Solutions</a></li>
+                        <li><a href="#services">AI & Machine Learning</a></li>
+                        <li><a href="#services">Cybersecurity</a></li>
+                        <li><a href="#services">Data Analytics</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Company</h4>
+                    <ul class="footer-links">
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#testimonials">Case Studies</a></li>
+                        <li><a href="#contact">Careers</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Contact Info</h4>
+                    <ul class="footer-links">
+                        <li><a href="mailto:contact@technest-solutions.com">contact@technest-solutions.com</a></li>
+                        <li><a href="tel:+1234567890">+1 (234) 567-8900</a></li>
+                        <li>Innovation Hub, Tech City</li>
+                        <li>Digital Avenue, Suite 100</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 TechNest Solutions. All rights reserved. | Transforming businesses through innovation.</p>
+                <!-- Hidden Admin Access Link -->
+                <div style="margin-top: 16px; text-align: center;">
+                    <a href="admin/" style="color: var(--light-gray); font-size: 12px; text-decoration: none; opacity: 0.3; transition: opacity 0.3s ease;" 
+                       onmouseover="this.style.opacity='0.8'" onmouseout="this.style.opacity='0.3'">
+                        Admin Panel Access
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript for animations and interactions -->
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Loading animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('loaded');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all loading animation elements
+        document.querySelectorAll('.loading-animation').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Auto-load hero elements after page load
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.querySelectorAll('.hero-section .loading-animation').forEach(el => {
+                    el.classList.add('loaded');
+                });
+            }, 500);
+        });
+
+        // Navigation active state
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('.nav-links a');
+            
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 100;
+                if (pageYOffset >= sectionTop) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Add some interactive hover effects
+        document.querySelectorAll('.service-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-10px) scale(1.02)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+
+        // Netlify Identity initialization
+        if (window.netlifyIdentity) {
+            window.netlifyIdentity.on("init", user => {
+                if (!user) {
+                    window.netlifyIdentity.on("login", () => {
+                        document.location.href = "/admin/";
+                    });
+                }
+            });
+            
+            window.netlifyIdentity.on("logout", () => {
+                document.location.href = "/";
+            });
+        }
+        
+        // Initialize Netlify Identity on page load
+        window.addEventListener('DOMContentLoaded', () => {
+            if (window.netlifyIdentity) {
+                window.netlifyIdentity.init();
+            }
+        });
+
+        // Gradient text animation for hero title
+        const heroTitle = document.querySelector('.hero-title');
+        if (heroTitle) {
+            setInterval(() => {
+                const highlight = heroTitle.querySelector('.hero-highlight');
+                if (highlight) {
+                    highlight.style.background = `linear-gradient(135deg, 
+                        hsl(${Math.random() * 60 + 160}, 70%, 60%), 
+                        hsl(${Math.random() * 60 + 200}, 70%, 60%)
+                    )`;
+                    highlight.style.webkitBackgroundClip = 'text';
+                    highlight.style.backgroundClip = 'text';
+                }
+            }, 3000);
+        }
+    </script>
+</body>
+</html>

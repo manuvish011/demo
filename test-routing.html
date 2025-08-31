@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Netlify Routing Test</title>
+    <style>
+        body { 
+            font-family: Arial, sans-serif; 
+            max-width: 800px; 
+            margin: 50px auto; 
+            padding: 20px;
+            background: #0e0c12;
+            color: white;
+        }
+        .test-link { 
+            display: block; 
+            margin: 10px 0; 
+            padding: 10px; 
+            background: #1a1825; 
+            border: 1px solid #333;
+            border-radius: 5px;
+            color: #00ff9d;
+            text-decoration: none;
+        }
+        .test-link:hover { background: #252033; }
+    </style>
+</head>
+<body>
+    <h1>🧪 TechNest Solutions - Netlify Routing Test</h1>
+    
+    <h2>Test These Links After Deployment:</h2>
+    
+    <a href="/" class="test-link">🏠 Home (/) → Should show technest-solutions.html</a>
+    <a href="/admin" class="test-link">🔧 Admin (/admin) → Should redirect to /admin/</a>
+    <a href="/admin/" class="test-link">🔧 Admin (/admin/) → Should show admin panel</a>
+    <a href="/random-page" class="test-link">❓ Random page → Should show technest-solutions.html</a>
+    
+    <h2>Expected Behavior:</h2>
+    <ul>
+        <li><strong>/</strong> → Shows main TechNest website</li>
+        <li><strong>/admin</strong> → Redirects to /admin/ (301)</li>
+        <li><strong>/admin/</strong> → Shows admin login panel</li>
+        <li><strong>Any other URL</strong> → Shows main TechNest website</li>
+    </ul>
+    
+    <h2>Admin Panel Login:</h2>
+    <p><strong>Email:</strong> admin@technest.com</p>
+    <p><strong>Password:</strong> admin123</p>
+    
+    <hr>
+    <p><em>Delete this file after testing is complete.</em></p>
+</body>
+</html>
